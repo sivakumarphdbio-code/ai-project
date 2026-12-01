@@ -4,7 +4,7 @@ import wikipedia
 
 st.set_page_config(page_title="My Live Search AI", page_icon="🌐", layout="wide")
 
-# Sleek dark gradient background & frosted-glass cards
+# Sleek dark gradient background + crisp black text inside the chat input bar
 st.markdown("""
 <style>
 .stApp {
@@ -12,11 +12,21 @@ st.markdown("""
     color: #f8fafc;
 }
 [data-testid="stVerticalBlockBorderWrapper"] {
-    background: rgba(255, 255, 255, 0.07);
+    background: rgba(255, 255, 255, 0.08);
     backdrop-filter: blur(10px);
     border-radius: 16px;
     border: 1px solid rgba(255, 255, 255, 0.15);
     padding: 16px;
+}
+/* Force typed text inside the bottom chat input box to be dark black */
+[data-testid="stChatInput"] textarea,
+[data-testid="stChatInput"] input {
+    color: #0f172a !important;
+    background-color: #ffffff !important;
+    caret-color: #0f172a !important;
+}
+[data-testid="stChatInput"] textarea::placeholder {
+    color: #64748b !important;
 }
 </style>
 """, unsafe_allow_html=True)
