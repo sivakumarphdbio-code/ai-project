@@ -31,12 +31,20 @@ st.markdown("""
 </style>
 """, unsafe_allow_html=True)
 
-st.title("🌐 My Key-Free Live Web Assistant")
-st.caption("Searches live websites & Wikipedia automatically — zero API keys required!")
+# Title bar with a Refresh / Clear Chat button on the right
+col_title, col_btn = st.columns([5, 1])
+with col_title:
+    st.title("🌐 My Key-Free Live Web Assistant")
+    st.caption("Searches live websites & Wikipedia automatically — zero API keys required!")
+with col_btn:
+    st.write("")
+    if st.button("🔄 Refresh Chat", use_container_width=True):
+        st.session_state.messages =
+        st.rerun()
 
 # Keep chat history on screen
 if "messages" not in st.session_state:
-    st.session_state.messages = []
+    st.session_state.messages =
 
 for msg in st.session_state.messages:
     with st.chat_message(msg["role"]):
@@ -51,7 +59,7 @@ if query:
 
     with st.chat_message("assistant"):
         with st.spinner("Searching live websites..."):
-            reply_parts = []
+            reply_parts =
 
             # 1. Quick Wikipedia overview
             try:
@@ -69,7 +77,7 @@ if query:
                 try:
                     results = list(DDGS().text(query, max_results=5))
                 except Exception:
-                    results = []
+                    results =
 
                 if results:
                     web_lines = ["**🔎 Live Web Results:**"]
